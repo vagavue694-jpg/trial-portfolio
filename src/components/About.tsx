@@ -1,7 +1,10 @@
-import { motion } from 'motion/react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Calendar, CheckCircle2 } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
+import FadeIn from './FadeIn';
 
 export default function About() {
+  const { t } = useLanguage();
+
   return (
     <section id="about" className="py-24 relative overflow-hidden text-stone-100 group">
       
@@ -28,64 +31,74 @@ export default function About() {
         <div className="grid md:grid-cols-2 gap-12 items-center">
           
           {/* Image Column */}
-          <motion.div 
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="relative"
-          >
+          <FadeIn direction="right" className="relative">
             {/* Decorative background for the image */}
             <div className="absolute -inset-4 bg-stone-800 rounded-[2.5rem] -z-10 transform -rotate-3"></div>
             <div className="aspect-[4/5] md:aspect-[3/4] rounded-3xl overflow-hidden bg-stone-900 border border-stone-800">
               <img 
                 src={`${import.meta.env.BASE_URL}asset/about%20photo.jpeg`} 
-                alt="Catherine - Virtual Assistant" 
+                alt={t.about.imageAlt} 
                 className="w-full h-full object-cover object-center"
               />
             </div>
-          </motion.div>
+          </FadeIn>
 
           {/* Text Column */}
-          <motion.div 
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="md:pl-10 mt-10 md:mt-0"
-          >
+          <FadeIn direction="left" delay={150} className="md:pl-10 mt-10 md:mt-0">
             <span className="text-stone-400 font-semibold tracking-widest text-sm uppercase block mb-4">
-              About Me
+              {t.about.label}
             </span>
             <h2 className="text-3xl md:text-5xl font-serif text-white mb-6">
-              Hi, I'm Catherine.
+              {t.about.heading}
             </h2>
-            <div className="space-y-6 text-lg text-stone-300 leading-relaxed mb-10">
-              <p>
-                I'm a dedicated virtual assistant from the Philippines, specializing in administrative support, lead generation, social media management, and e-commerce product listings.
+            <div className="space-y-5 text-base md:text-lg text-stone-300 leading-relaxed mb-8">
+              <p>{t.about.intro}</p>
+
+              <ul className="space-y-3.5 py-1">
+                {t.about.pillars.map((pillar) => (
+                  <li
+                    key={pillar.title}
+                    className="flex items-start gap-3 text-base text-stone-300"
+                  >
+                    <CheckCircle2
+                      size={19}
+                      className="text-amber-300/90 mt-1 shrink-0"
+                    />
+                    <span>
+                      <strong className="text-white font-semibold">{pillar.title}</strong>{' '}
+                      {pillar.description}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <p className="text-white font-medium pt-1">
+                {t.about.closing}
               </p>
-              <p>
-                Having worked with various small business owners, I understand the friction of growing a business while wearing multiple hats. E-mails pile up, leads go cold, and social medial falls flat when you're overwhelmed.
-              </p>
-              <p>
-                My goal is to give you back your most valuable asset: <strong className="text-white">Time</strong>. By streamlining your day-to-day operations and turning your cold leads into closed deals, I help you focus on what really matters—scaling your vision.
+
+              <p className="inline-flex items-center gap-2 text-sm font-medium text-amber-200/95 bg-amber-400/10 border border-amber-300/20 rounded-full px-4 py-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-300 shrink-0" />
+                {t.about.socialProof}
               </p>
             </div>
             
-            <div className="flex gap-4">
+            <div className="rounded-2xl bg-white/[0.06] border border-white/15 p-5 md:p-6 backdrop-blur-sm shadow-xl shadow-black/20 max-w-lg">
               <a 
-                href="#contact"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-white text-stone-900 rounded-full font-medium hover:bg-stone-200 transition-colors"
+                href="https://calendly.com/catherine-cabangunayva/client-discovery-call"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group/cta inline-flex items-center justify-center gap-2.5 px-7 py-3.5 bg-white text-stone-950 rounded-full font-semibold shadow-lg shadow-white/10 hover:bg-amber-50 hover:shadow-white/20 hover:-translate-y-0.5 transition-all duration-300"
               >
-                Let's Work Together <ArrowRight size={18} />
+                <Calendar size={18} className="text-stone-700 shrink-0" />
+                <span>{t.about.bookCall}</span>
+                <ArrowRight size={18} className="transition-transform duration-300 group-hover/cta:translate-x-1 shrink-0" />
               </a>
-              <a 
-                href="#portfolio"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-stone-800 text-white rounded-full font-medium hover:bg-stone-700 transition-colors border border-stone-700"
-              >
-                View Sample Works
-              </a>
+              <p className="mt-4 pl-3.5 border-l-2 border-amber-300/70 text-sm text-stone-200 leading-relaxed">
+                {t.about.softCtaNote}
+              </p>
             </div>
             
-          </motion.div>
+          </FadeIn>
 
         </div>
       </div>

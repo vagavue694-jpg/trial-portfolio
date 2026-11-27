@@ -1,27 +1,26 @@
 import { motion } from 'motion/react';
+import { useLanguage } from '../context/LanguageContext';
+import FadeIn from './FadeIn';
 // We use simple placeholder boxes or names since we don't have brand icons loaded
 const tools = [
   "Google Workspace", "Trello", "Canva", "Capcut", 
-  "Google Sheets", "Google Docs", "Meta Business", "Shopify", 
+  "Google Sheets", "Google Docs", "Meta Business", "Buffer", "Shopify", 
   "Notion", "PhotoPea", "Apollo.ai", "Calendly", "ChatGPT", "Claude.ai",
-  "QuickBooks", "Microsoft Excel"
+  "QuickBooks", "Xero Accounting", "Microsoft Excel"
 ];
 
 export default function Tools() {
+  const { t } = useLanguage();
+
   return (
     <section id="tools" className="py-24 bg-stone-900 border-t border-stone-800 overflow-hidden text-center relative z-10">
       <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:20px_20px]"></div>
       
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-20">
-        <motion.div
-           initial={{ opacity: 0, scale: 0.95 }}
-           whileInView={{ opacity: 1, scale: 1 }}
-           viewport={{ once: true }}
-           className="mb-12"
-        >
-          <span className="text-stone-400 font-semibold tracking-widest text-sm uppercase">The Stack</span>
-          <h2 className="text-3xl md:text-4xl font-serif text-white mt-4">My Tools</h2>
-        </motion.div>
+        <FadeIn className="mb-12">
+          <span className="text-stone-400 font-semibold tracking-widest text-sm uppercase">{t.tools.label}</span>
+          <h2 className="text-3xl md:text-4xl font-serif text-white mt-4">{t.tools.heading}</h2>
+        </FadeIn>
 
         <div className="relative flex overflow-hidden">
           <motion.div

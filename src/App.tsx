@@ -14,21 +14,27 @@ import CTA from './components/CTA';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
+import { LanguageProvider } from './context/LanguageContext';
+import ScrollProgress from './components/ScrollProgress';
+
 export default function App() {
   return (
-    <div className="min-h-screen bg-stone-50 font-sans text-stone-900 selection:bg-stone-900 selection:text-stone-50">
-      <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Services />
-        <Tools />
-        <Portfolio />
-        <CTA />
-        <Process />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+    <LanguageProvider>
+      <div className="min-h-screen bg-stone-50 font-sans text-stone-900 selection:bg-stone-900 selection:text-stone-50">
+        <ScrollProgress />
+        <Navbar />
+        <main>
+          <Hero />
+          <About />
+          <Services />
+          <Tools />
+          <Portfolio />
+          <CTA />
+          <Process />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
+    </LanguageProvider>
   );
 }
