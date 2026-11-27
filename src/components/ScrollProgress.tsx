@@ -1,8 +1,13 @@
-import { motion, useScroll, useSpring } from 'motion/react';
+import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
 
-export default function ScrollProgress() {
+interface ScrollProgressProps {
+  isScrolled?: boolean;
+}
+
+export default function ScrollProgress({ isScrolled = false }: ScrollProgressProps) {
   const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
+  const shouldReduceMotion = useReducedMotion();
+  const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 220,
     damping: 32,
     restDelta: 0.001,
@@ -11,11 +16,13 @@ export default function ScrollProgress() {
   return (
     <div
       aria-hidden="true"
-      className="fixed top-0 inset-x-0 z-[60] h-[3px] bg-stone-200/50 pointer-events-none"
+      className={`absolute bottom-0 inset-x-0 h-[3px] pointer-events-none transition-colors duration-300 ${
+        isScrolled ? 'bg-stone-200/80' : 'bg-stone-200/35'
+      }`}
     >
       <motion.div
         className="h-full w-full bg-stone-900 origin-left"
-        style={{ scaleX }}
+        style={{ scaleX: shouldReduceMotion ? scrollYProgress : smoothProgress }}
       />
     </div>
   );

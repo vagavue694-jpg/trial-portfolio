@@ -6,26 +6,17 @@ export default function About() {
   const { t } = useLanguage();
 
   return (
-    <section id="about" className="py-24 relative overflow-hidden text-stone-100 group">
+    <section id="about" className="py-24 relative overflow-hidden bg-stone-950 text-stone-100 group">
       
-      {/* Background Video */}
-      <video
-        autoPlay
-        loop
-        muted
-        playsInline
-        poster={`${import.meta.env.BASE_URL}fallback-image.jpg`}
-        className="absolute inset-0 w-full h-full object-cover z-0 transition-transform duration-1000 ease-out group-hover:scale-105"
-      >
-        {/* Make sure to upload your video as "background-video.mp4" into the "public" folder */}
-        <source src={`${import.meta.env.BASE_URL}background-video.mp4`} type="video/mp4" />
-        <img 
-          src={`${import.meta.env.BASE_URL}fallback-image.jpg`} 
-          alt="About section background fallback" 
-          className="w-full h-full object-cover"
-        />
-      </video>
-      <div className="absolute inset-0 bg-stone-950/85 z-0"></div> {/* Dark Overlay */}
+      {/* Ambient Dark Backdrop */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(251,191,36,0.08),_transparent_55%),radial-gradient(ellipse_at_bottom_left,_rgba(120,113,108,0.16),_transparent_60%)] pointer-events-none z-0"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 opacity-[0.06] bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none z-0"
+      />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         <div className="grid md:grid-cols-2 gap-12 items-center">
@@ -33,7 +24,7 @@ export default function About() {
           {/* Image Column */}
           <FadeIn direction="right" className="relative">
             {/* Decorative background for the image */}
-            <div className="absolute -inset-4 bg-stone-800 rounded-[2.5rem] -z-10 transform -rotate-3"></div>
+            <div aria-hidden="true" className="absolute -inset-4 bg-stone-800 rounded-[2.5rem] -z-10 transform -rotate-3"></div>
             <div className="aspect-[4/5] md:aspect-[3/4] rounded-3xl overflow-hidden bg-stone-900 border border-stone-800">
               <img 
                 src={`${import.meta.env.BASE_URL}asset/about%20photo.jpeg`} 
@@ -62,6 +53,7 @@ export default function About() {
                   >
                     <CheckCircle2
                       size={19}
+                      aria-hidden="true"
                       className="text-amber-300/90 mt-1 shrink-0"
                     />
                     <span>
@@ -77,7 +69,7 @@ export default function About() {
               </p>
 
               <p className="inline-flex items-center gap-2 text-sm font-medium text-amber-200/95 bg-amber-400/10 border border-amber-300/20 rounded-full px-4 py-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-300 shrink-0" />
+                <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-amber-300 shrink-0" />
                 {t.about.socialProof}
               </p>
             </div>
@@ -87,11 +79,11 @@ export default function About() {
                 href="https://calendly.com/catherine-cabangunayva/client-discovery-call"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group/cta inline-flex items-center justify-center gap-2.5 px-7 py-3.5 bg-white text-stone-950 rounded-full font-semibold shadow-lg shadow-white/10 hover:bg-amber-50 hover:shadow-white/20 hover:-translate-y-0.5 transition-all duration-300"
+                className="group/cta inline-flex items-center justify-center gap-2.5 px-7 py-3.5 bg-white text-stone-950 rounded-full font-semibold shadow-lg shadow-white/10 hover:bg-amber-50 hover:shadow-white/20 hover:-translate-y-0.5 transition-all duration-300 focus-visible:outline-amber-300"
               >
-                <Calendar size={18} className="text-stone-700 shrink-0" />
+                <Calendar size={18} aria-hidden="true" className="text-stone-700 shrink-0" />
                 <span>{t.about.bookCall}</span>
-                <ArrowRight size={18} className="transition-transform duration-300 group-hover/cta:translate-x-1 shrink-0" />
+                <ArrowRight size={18} aria-hidden="true" className="transition-transform duration-300 group-hover/cta:translate-x-1 shrink-0" />
               </a>
               <p className="mt-4 pl-3.5 border-l-2 border-amber-300/70 text-sm text-stone-200 leading-relaxed">
                 {t.about.softCtaNote}

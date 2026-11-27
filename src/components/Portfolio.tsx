@@ -2,11 +2,11 @@ import { ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import FadeIn from './FadeIn';
 
-const workAssets: Record<string, { image: string; link?: string; ctaType?: 'video' | 'works' | 'sample' }> = {
+const workAssets: Record<string, { image: string; link?: string; ctaType?: 'showcase' | 'works' | 'sample' }> = {
   engineering: {
     image: 'public/asset/Local Engineering Services Support photo.jpg',
     link: 'https://buymeacoffee.com/axisvisualph',
-    ctaType: 'video',
+    ctaType: 'showcase',
   },
   'customer-success': {
     image: 'public/assets/aistudio/Bookkeeping___amdin_support_373a5ff9.jpg',
@@ -15,7 +15,7 @@ const workAssets: Record<string, { image: string; link?: string; ctaType?: 'vide
   },
   podcast: {
     image: 'public/assets/aistudio/Social_Media_management_04442703.jpg',
-    link: 'https://www.canva.com/design/DAHHb4HlB2I/Xu_TxRJkPVrglc3qCp1-bw/edit',
+    link: 'https://canva.link/947jwn2a2ii56iy',
     ctaType: 'sample',
   },
 };
@@ -49,7 +49,7 @@ export default function Portfolio() {
               </h2>
             </FadeIn>
             <FadeIn delay={100}>
-              <p className="text-lg text-stone-500">
+              <p className="text-lg text-stone-600">
                 {t.portfolio.subtitle}
               </p>
             </FadeIn>
@@ -90,32 +90,32 @@ export default function Portfolio() {
                   <div className="relative overflow-hidden rounded-2xl mb-6 aspect-video bg-stone-200">
                     <img 
                       src={getImageUrl(assets?.image ?? '')} 
-                      alt={work.title} 
+                      alt={`${work.title} — ${work.category}`} 
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out"
                     />
-                    <div className="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/15 transition-colors duration-300"></div>
+                    <div aria-hidden="true" className="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/15 transition-colors duration-300"></div>
                     {isLink && (
-                      <div className="absolute top-4 right-4 bg-white text-stone-900 p-2 rounded-full opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300 shadow-sm">
+                      <div aria-hidden="true" className="absolute top-4 right-4 bg-white text-stone-900 p-2 rounded-full opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300 shadow-sm">
                         <ArrowUpRight size={20} />
                       </div>
                     )}
                   </div>
                   
                   <div className="flex flex-col flex-grow">
-                    <span className="text-xs lg:text-sm font-semibold text-stone-400 uppercase tracking-wider mb-2">
+                    <span className="text-xs lg:text-sm font-semibold text-stone-600 uppercase tracking-wider mb-2">
                       {work.category}
                     </span>
                     <h3 className="text-xl lg:text-2xl font-serif text-stone-900 mb-3 group-hover:text-stone-600 transition-colors flex items-start justify-between gap-2">
                       <span>{work.title}</span>
-                      {isLink && <ArrowUpRight size={18} className="shrink-0 mt-1 text-stone-400 group-hover:text-stone-600 transition-colors" />}
+                      {isLink && <ArrowUpRight size={18} aria-hidden="true" className="shrink-0 mt-1 text-stone-500 group-hover:text-stone-700 transition-colors" />}
                     </h3>
-                    <p className="text-stone-500 mb-4 flex-grow text-sm leading-relaxed">
+                    <p className="text-stone-600 mb-4 flex-grow text-sm leading-relaxed">
                       {work.description}
                     </p>
                     {isLink && (
                       <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-900 group-hover:text-stone-600 mt-auto pt-4 border-t border-stone-100">
-                        {assets?.ctaType === 'video'
-                          ? t.portfolio.watchDemo
+                        {assets?.ctaType === 'showcase'
+                          ? t.portfolio.viewShowcase
                           : assets?.ctaType === 'sample'
                             ? t.portfolio.seeMySample
                             : t.portfolio.seeMyWorks}

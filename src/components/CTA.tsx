@@ -8,8 +8,8 @@ export default function CTA() {
   return (
     <section className="py-24 bg-stone-900 text-white text-center relative overflow-hidden">
       {/* Background decoration */}
-      <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:20px_20px]"></div>
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-stone-500/20 rounded-full blur-[120px] pointer-events-none"></div>
+      <div aria-hidden="true" className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:20px_20px]"></div>
+      <div aria-hidden="true" className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-stone-500/20 rounded-full blur-[120px] pointer-events-none"></div>
 
       <div className="max-w-4xl mx-auto px-6 md:px-12 relative z-10">
         <FadeIn>
@@ -27,9 +27,9 @@ export default function CTA() {
             href="https://calendly.com/catherine-cabangunayva/client-discovery-call"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-3 px-8 py-5 text-lg font-semibold text-stone-900 bg-white rounded-full hover:bg-stone-200 transition-all hover:pr-6 hover:pl-10"
+            className="inline-flex items-center justify-center gap-3 px-8 py-5 text-lg font-semibold text-stone-900 bg-white rounded-full hover:bg-stone-200 transition-all hover:pr-6 hover:pl-10 focus-visible:outline-amber-300"
           >
-            {t.cta.button} <ArrowRight size={20} />
+            {t.cta.button} <ArrowRight size={20} aria-hidden="true" />
           </a>
         </FadeIn>
       </div>

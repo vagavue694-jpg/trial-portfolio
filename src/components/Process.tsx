@@ -19,7 +19,7 @@ export default function Process() {
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <FadeIn>
-            <span className="text-stone-400 font-semibold tracking-widest text-sm uppercase block mb-4">
+            <span className="text-stone-600 font-semibold tracking-widest text-sm uppercase block mb-4">
               {t.process.label}
             </span>
           </FadeIn>
@@ -29,7 +29,7 @@ export default function Process() {
             </h2>
           </FadeIn>
           <FadeIn delay={200}>
-            <p className="text-lg text-stone-500">
+            <p className="text-lg text-stone-600">
               {t.process.subtitle}
             </p>
           </FadeIn>
@@ -37,7 +37,7 @@ export default function Process() {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
           {/* Connecting line for desktop */}
-          <div className="hidden lg:block absolute top-[44px] left-[10%] right-[10%] h-[1px] bg-stone-200"></div>
+          <div aria-hidden="true" className="hidden lg:block absolute top-[44px] left-[10%] right-[10%] h-[1px] bg-stone-200"></div>
 
           {t.process.steps.map((step, index) => {
             const Icon = stepIcons[step.id] ?? PhoneCall;
@@ -48,13 +48,16 @@ export default function Process() {
                   className="relative flex flex-col items-center text-center group"
                 >
                   <div className="w-24 h-24 rounded-full bg-white border border-stone-100 shadow-sm flex items-center justify-center text-stone-800 mb-6 relative z-10 group-hover:-translate-y-2 transition-transform duration-300">
-                    <span className="absolute top-2 right-2 w-6 h-6 rounded-full bg-stone-900 text-white text-xs font-bold flex items-center justify-center border-2 border-white">
+                    <span aria-hidden="true" className="absolute top-2 right-2 w-6 h-6 rounded-full bg-stone-900 text-white text-xs font-bold flex items-center justify-center border-2 border-white">
                       {index + 1}
                     </span>
-                    <Icon size={32} className="text-stone-400 group-hover:text-stone-900 transition-colors" />
+                    <Icon size={32} aria-hidden="true" className="text-stone-500 group-hover:text-stone-900 transition-colors" />
                   </div>
-                  <h3 className="text-xl font-serif font-medium text-stone-900 mb-3">{step.title}</h3>
-                  <p className="text-stone-500 leading-relaxed text-sm">{step.description}</p>
+                  <h3 className="text-xl font-serif font-medium text-stone-900 mb-3">
+                    <span className="sr-only">{index + 1}. </span>
+                    {step.title}
+                  </h3>
+                  <p className="text-stone-600 leading-relaxed text-sm">{step.description}</p>
                 </FadeIn>
               </div>
             );

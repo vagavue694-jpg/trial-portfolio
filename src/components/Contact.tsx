@@ -14,20 +14,20 @@ export default function Contact() {
             {t.contact.headingLine1}{' '}
             {t.contact.headingLine2}
           </h2>
-          <p className="text-lg text-stone-500 mb-8 leading-relaxed">
+          <p className="text-lg text-stone-600 mb-8 leading-relaxed">
             {t.contact.subtitle}
           </p>
           
           <div className="space-y-6">
             <div>
-              <h4 className="font-medium text-stone-900">{t.contact.emailLabel}</h4>
-              <a href="mailto:catherine.cabangunayva@gmail.com" className="text-stone-500 hover:text-stone-900 transition-colors">
+              <h3 className="font-medium text-stone-900">{t.contact.emailLabel}</h3>
+              <a href="mailto:catherine.cabangunayva@gmail.com" className="text-stone-600 hover:text-stone-900 transition-colors">
                 catherine.cabangunayva@gmail.com
               </a>
             </div>
 
             <div>
-              <h4 className="font-medium text-stone-900">
+              <h3 className="font-medium text-stone-900">
                 <a 
                   href="https://www.linkedin.com/in/liuqing-va-virtualassistant-adminsupportleadgenerationsmmbookkeepingecommerceproductlister/" 
                   target="_blank" 
@@ -36,26 +36,26 @@ export default function Contact() {
                 >
                   {t.contact.linkedinLabel}
                 </a>
-              </h4>
+              </h3>
               <a 
                 href="https://www.linkedin.com/in/liuqing-va-virtualassistant-adminsupportleadgenerationsmmbookkeepingecommerceproductlister/"
                 target="_blank" 
                 rel="noopener noreferrer" 
-                className="text-stone-500 hover:text-stone-900 transition-colors block text-sm"
+                className="text-stone-600 hover:text-stone-900 transition-colors block text-sm"
               >
                 {t.contact.linkedinAction}
               </a>
             </div>
 
             <div>
-              <h4 className="font-medium text-stone-900">{t.contact.teamsLabel}</h4>
+              <h3 className="font-medium text-stone-900">{t.contact.teamsLabel}</h3>
               <a 
                 href="https://teams.microsoft.com/l/chat/0/0?users=catherine.cabangunayva@gmail.com" 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                className="text-stone-500 hover:text-stone-900 transition-colors block"
+                className="text-stone-600 hover:text-stone-900 transition-colors block"
               >
-                Catherine Cabangunay (catherine.cabangunayva@gmail.com) 💬
+                Catherine Cabangunay 💬
               </a>
             </div>
           </div>
